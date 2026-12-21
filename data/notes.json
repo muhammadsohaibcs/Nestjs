@@ -1,0 +1,5 @@
+[
+  { "id": "1", "title": "Welcome to SecureNotes", "content": "This is your first note. Notes are stored on the server.", "ownerEmail": "admin@securenotes.test", "internalNote": "seed data - do not expose" },
+  { "id": "2", "title": "CSC337 reading list", "content": "Next.js App Router docs, React Server Components, OWASP Top 10.", "ownerEmail": "student@securenotes.test", "internalNote": "review before the quiz" },
+  { "id": "3", "title": "Deployment checklist", "content": "1. Push to GitHub. 2. Import in Vercel. 3. Set env variables. 4. Redeploy.", "ownerEmail": "admin@securenotes.test", "internalNote": "remember to rotate keys" }
+]
