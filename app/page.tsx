@@ -7,7 +7,7 @@ export default function Home() {
   const count = noteCount();
   return (
     <>
-      <h1>SecureNotes</h1>
+      <h1>SecureNotes v2</h1>
       <p>A small notes application built with the Next.js App Router for CSC337.</p>
       <div className="card">
         <p><strong>{count}</strong> notes stored on the server.</p>
