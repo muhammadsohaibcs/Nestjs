@@ -11,13 +11,10 @@ export default function NoteForm() {
     e.preventDefault();
     const res = await fetch("/api/notes", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": process.env.NEXT_PUBLIC_API_KEY ?? "",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title, content }),
     });
-    setMsg(res.ok ? "Note saved. Reload the list to see it." : `Error ${res.status}`);
+    setMsg(res.ok ? "Note saved. Reload the list to see it." : res.status === 401 ? "Please log in as admin first." : `Error ${res.status}`);
     if (res.ok) { setTitle(""); setContent(""); }
   }
 
@@ -25,7 +22,7 @@ export default function NoteForm() {
     <form onSubmit={submit} className="card">
       <h2>New note</h2>
       <input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
-      <textarea placeholder="Content (basic HTML allowed)" rows={4} value={content} onChange={(e) => setContent(e.target.value)} />
+      <textarea placeholder="Content (plain text)" rows={4} value={content} onChange={(e) => setContent(e.target.value)} />
       <button type="submit">Save note</button>
       {msg && <p className="muted">{msg}</p>}
     </form>

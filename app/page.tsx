@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { listNotes } from "@/lib/notes";
+import { noteCount } from "@/lib/notes";
 
 export const dynamic = "force-dynamic";
 
 export default function Home() {
-  const count = listNotes().length;
+  const count = noteCount();
   return (
     <>
       <h1>SecureNotes</h1>
