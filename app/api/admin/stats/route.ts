@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
-import _ from "lodash";
-import { listNotes } from "@/lib/notes";
+import { NextResponse, type NextRequest } from "next/server";
+import { requireAdmin } from "@/lib/auth";
+import { noteCount, ownerList } from "@/lib/notes";
 
-export async function GET() {
-  const notes = listNotes();
-  return NextResponse.json({ totalNotes: notes.length, owners: _.uniq(notes.map((n) => n.ownerEmail)) });
+export async function GET(request: NextRequest) {
+  const denied = requireAdmin(request); // checked here even though proxy.ts also guards pages
+  if (denied) return denied;
+  return NextResponse.json({ totalNotes: noteCount(), owners: ownerList() });
 }

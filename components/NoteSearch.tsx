@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { Note } from "@/lib/notes";
+import type { NoteSummary } from "@/lib/notes";
 
-export default function NoteSearch({ notes }: { notes: Note[] }) {
+export default function NoteSearch({ notes }: { notes: NoteSummary[] }) {
   const [query, setQuery] = useState("");
   const shown = notes.filter((n) => n.title.toLowerCase().includes(query.toLowerCase()));
   return (
